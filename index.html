@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>猫咪大学问 - 喵星知识百科</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary: #FF9B7B;
+      --primary-dark: #E8846A;
+      --secondary: #FFF5E6;
+      --text: #4A4A4A;
+      --text-light: #888;
+      --card-bg: #FFFFFF;
+      --shadow: 0 4px 20px rgba(255, 155, 123, 0.15);
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #FFF5E6 0%, #FFE8DC 100%);
+      min-height: 100vh;
+      color: var(--text);
+    }
+    
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px;
+      padding-bottom: 100px;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0 20px;
+    }
+    
+    .logo {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    
+    h1 {
+      font-size: 24px;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    
+    .subtitle {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    
+    .nav-tab {
+      flex: 1;
+      min-width: 70px;
+      padding: 10px 12px;
+      border: none;
+      background: var(--card-bg);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    .nav-tab.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .nav-tab:hover:not(.active) {
+      background: var(--secondary);
+    }
+    
+    .section-title {
+      font-size: 16px;
+      color: var(--text-light);
+      margin: 24px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .fact-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .fact-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255, 155, 123, 0.2);
+    }
+    
+    .fact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary);
+    }
+    
+    .category-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--secondary);
+      color: var(--primary-dark);
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    
+    .fact-content {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    
+    .fact-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #F5F5F5;
+    }
+    
+    .fav-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      padding: 4px;
+    }
+    
+    .fav-btn:hover {
+      transform: scale(1.2);
+    }
+    
+    .fav-btn.active {
+      color: #FF6B6B;
+    }
+    
+    .share-btn {
+      background: var(--secondary);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-light);
+      cursor: pointer;
+    }
+    
+    .share-btn:hover {
+      background: #FFE8DC;
+    }
+    
+    .random-section {
+      background: linear-gradient(135deg, var(--primary) 0%, #FFB89A 100%);
+      border-radius: 20px;
+      padding: 24px;
+      margin: 20px 0;
+      color: white;
+      text-align: center;
+    }
+    
+    .random-title {
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+    
+    .random-fact {
+      background: rgba(255,255,255,0.95);
+      border-radius: 16px;
+      padding: 20px;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    
+    .random-btn {
+      background: white;
+      color: var(--primary-dark);
+      border: none;
+      padding: 12px 32px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .random-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-light);
+    }
+    
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    
+    .cat-emoji {
+      position: fixed;
+      font-size: 24px;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+    
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    
+    .stats-bar {
+      display: flex;
+      justify-content: space-around;
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      box-shadow: var(--shadow);
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 360px) {
+      .container { padding: 12px; }
+      .fact-card { padding: 16px; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">🐱</div>
+      <h1>猫咪大学问</h1>
+      <p class="subtitle">每日一个喵星小知识</p>
+    </header>
+    
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num">20</div>
+        <div class="stat-label">知识条目</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="fav-count">0</div>
+        <div class="stat-label">我的收藏</div>
+      </div>
+    </div>
+    
+    <div class="random-section">
+      <div class="random-title">🎲 随机知识</div>
+      <div class="random-fact" id="random-fact">点击按钮，获取一个随机的猫咪小知识！</div>
+      <button class="random-btn" onclick="showRandomFact()">再来一条</button>
+    </div>
+    
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showCategory('all')">全部</button>
+      <button class="nav-tab" onclick="showCategory('饮食健康')">饮食</button>
+      <button class="nav-tab" onclick="showCategory('行为习性')">行为</button>
+      <button class="nav-tab" onclick="showCategory('健康护理')">护理</button>
+      <button class="nav-tab" onclick="showCategory('趣味冷知识')">冷知识</button>
+    </div>
+    
+    <div class="section-title">📚 知识列表</div>
+    <div id="facts-list"></div>
+  </div>
+  
+  <div class="toast" id="toast"></div>
+  
+  <script>
+    const catFacts = [
+      {
+        id: 1,
+        category: '饮食健康',
+        title: '猫咪不能喝牛奶',
+        content: '大多数猫咪有乳糖不耐症，它们的肠道缺乏分解乳糖的酶。喝牛奶会导致腹泻、腹胀等消化问题。如果想给猫补充水分，选择猫咪专用奶粉或温水即可。'
+      },
+      {
+        id: 2,
+        category: '饮食健康',
+        title: '猫需要牛磺酸',
+        content: '牛磺酸是猫必需氨基酸，对心脏、眼睛和生殖系统健康至关重要。猫无法自行合成足够的牛磺酸，必须从动物肉类中获取。缺乏牛磺酸会导致视网膜退化等严重问题。'
+      },
+      {
+        id: 3,
+        category: '饮食健康',
+        title: '猫咪是专性肉食动物',
+        content: '猫在生物学上属于"专性肉食动物"，意味着它们必须以肉类为食才能获得必需的营养成分。肉类中的蛋白质和脂肪是猫咪的主要能量来源，植物蛋白对它们来说吸收率很低。'
+      },
+      {
+        id: 4,
+        category: '饮食健康',
+        title: '巧克力对猫有毒',
+        content: '巧克力中的可可碱和咖啡因对猫有毒害作用。误食可能导致呕吐、腹泻、心跳加速，严重时会引发癫痫甚至死亡。烘焙巧克力和黑巧克力毒性最强，发现误食应立即就医。'
+      },
+      {
+        id: 5,
+        category: '饮食健康',
+        title: '干湿猫粮各有优势',
+        content: '湿粮含水量高（约70-80%），有助于猫咪保持水分，适合不爱喝水的猫。干粮含水量低（约10%），但更方便保存和清洁牙齿。选择时可以两者搭配喂食。'
+      },
+      {
+        id: 6,
+        category: '行为习性',
+        title: '猫咪的咕噜声',
+        content: '猫咪咕噜咕噜的声音不仅表示满足和开心，在受伤、生病或分娩时也会发出。研究表明，咕噜声的频率（约25-150Hz）有助于自我疗愈和促进骨骼生长。'
+      },
+      {
+        id: 7,
+        category: '行为习性',
+        title: '猫咪用头蹭人',
+        content: '当猫咪用头或脸颊蹭你时，它在用脸颊上的气味腺标记你，这是猫咪表达"你是我的"的方式。同时也是猫咪在寻求关注和互动。'
+      },
+      {
+        id: 8,
+        category: '行为习性',
+        title: '踩奶行为',
+        content: '猫咪用爪子轻轻按压柔软表面的行为叫"踩奶"。这是幼猫时期吃奶时的动作，成年后感到放松、满足或准备睡觉时会出现，是对舒适记忆的本能反应。'
+      },
+      {
+        id: 9,
+        category: '行为习性',
+        title: '尾巴的语言',
+        content: '猫咪的尾巴是情绪指示器：高竖表示自信和友好；轻轻摇晃像蛇一样表示兴奋；夹在腿间表示恐惧或顺从；毛发炸开表示受到惊吓或准备攻击。'
+      },
+      {
+        id: 10,
+        category: '行为习性',
+        title: '猫咪每天睡16-20小时',
+        content: '猫是典型的晨昏性动物，在黎明和黄昏最活跃。成年猫每天需要12-16小时睡眠，幼猫和老年猫可能需要18-20小时。这是它们保存能量和狩猎本能的体现。'
+      },
+      {
+        id: 11,
+        category: '健康护理',
+        title: '猫咪需要定期驱虫',
+        content: '即使室内猫也可能感染寄生虫。建议每3个月进行一次体内驱虫，每月进行一次体外驱虫（滴药）。如果猫咪出现体重下降、呕吐或腹泻，要及时检查寄生虫。'
+      },
+      {
+        id: 12,
+        category: '健康护理',
+        title: '猫咪需要打疫苗',
+        content: '猫咪的核心疫苗包括猫三联疫苗（猫瘟、猫鼻支、猫杯状），第一年在8周、12周、16周各打一针，之后每年加强一次。狂犬疫苗根据当地法规和饲养环境决定。'
+      },
+      {
+        id: 13,
+        category: '健康护理',
+        title: '猫咪的胡须很重要',
+        content: '猫咪的胡须不仅是装饰，更是精密的触觉器官。胡须根部布满神经末梢，可以感知气流、测量空间距离（宽度），判断自己能否通过狭窄通道。切勿剪掉猫咪的胡须。'
+      },
+      {
+        id: 14,
+        category: '健康护理',
+        title: '猫咪需要磨爪',
+        content: '磨爪是猫咪的本能行为，可以保持爪子锋利、伸展背部和标记领地。建议提供猫抓板或多柱，定期修剪指甲（约每2-3周一次），避免家具受损和指甲过长嵌入肉垫。'
+      },
+      {
+        id: 15,
+        category: '健康护理',
+        title: '猫咪异常行为要注意',
+        content: '猫咪很擅长隐藏病痛，但如果出现食欲不振、饮水量明显变化、过度舔毛、排泄异常或躲藏等行为，可能是健康问题的信号，应及时带去兽医处检查。'
+      },
+      {
+        id: 16,
+        category: '趣味冷知识',
+        title: '三花猫几乎都是母的',
+        content: '控制猫咪毛色的基因与性别相关。控制橙色和黑色的基因位于X染色体上，而三花猫（白+橙+黑）需要两条X染色体才能呈现，因此99.9%以上的三花猫都是雌性。'
+      },
+      {
+        id: 17,
+        category: '趣味冷知识',
+        title: '猫的心跳很快',
+        content: '猫在休息状态下的心跳频率约为140-220次/分钟，是人类的2-3倍。这是因为猫作为猎物的猎手，需要快速的心血管反应能力来应对突发情况。'
+      },
+      {
+        id: 18,
+        category: '趣味冷知识',
+        title: '猫的下巴很有力',
+        content: '猫的下颌肌肉是全身最强的肌肉群之一，能够产生约70-80磅的咬合力。这种强大的咬合能力帮助猫在野外猎杀小型猎物，如鸟类和啮齿动物。'
+      },
+      {
+        id: 19,
+        category: '趣味冷知识',
+        title: '猫的舌头有倒刺',
+        content: '猫的舌头表面布满约300个微小的倒刺（丝状乳头），这些倒刺像梳子一样帮助猫梳理毛发、清除跳蚤和蜱虫。猫每天会花15-30%的时间梳理毛发。'
+      },
+      {
+        id: 20,
+        category: '趣味冷知识',
+        title: '猫有近360度视野',
+        content: '猫的眼睛构造使它们拥有几乎360度的视野范围，能注意到身体两侧和身后的动静。但猫的立体视觉（判断距离的能力）较弱，在鼻子正下方有一段盲区。'
+      }
+    ];
+
+    let favorites = JSON.parse(localStorage.getItem('catFavorites')) || [];
+    let currentCategory = 'all';
+
+    function renderFacts() {
+      const factsList = document.getElementById('facts-list');
+      const facts = currentCategory === 'all' 
+        ? catFacts 
+        : catFacts.filter(f => f.category === currentCategory);
+      
+      if (facts.length === 0) {
+        factsList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">😿</div>
+            <p>该分类暂无内容</p>
+          </div>
+        `;
+        return;
+      }
+      
+      factsList.innerHTML = facts.map(fact => `
+        <div class="fact-card">
+          <span class="category-tag">${getCategoryEmoji(fact.category)} ${fact.category}</span>
+          <div class="fact-content">${fact.content}</div>
+          <div class="fact-footer">
+            <button class="share-btn" onclick="shareFact('${fact.content.slice(0, 50)}...')">分享</button>
+            <button class="fav-btn ${favorites.includes(fact.id) ? 'active' : ''}" onclick="toggleFav(${fact.id})">
+              ${favorites.includes(fact.id) ? '❤️' : '🤍'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+      
+      document.getElementById('fav-count').textContent = favorites.length;
+    }
+
+    function getCategoryEmoji(cat) {
+      const map = {
+        '饮食健康': '🍖',
+        '行为习性': '🐾',
+        '健康护理': '💊',
+        '趣味冷知识': '❄️'
+      };
+      return map[cat] || '📖';
+    }
+
+    function showCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.textContent.includes(cat === 'all' ? '全部' : cat));
+      });
+      renderFacts();
+    }
+
+    function showRandomFact() {
+      const random = catFacts[Math.floor(Math.random() * catFacts.length)];
+      document.getElementById('random-fact').textContent = random.content;
+    }
+
+    function toggleFav(id) {
+      const index = favorites.indexOf(id);
+      if (index > -1) {
+        favorites.splice(index, 1);
+        showToast('已取消收藏');
+      } else {
+        favorites.push(id);
+        showToast('已添加到收藏');
+      }
+      localStorage.setItem('catFavorites', JSON.stringify(favorites));
+      renderFacts();
+    }
+
+    function shareFact(text) {
+      if (navigator.share) {
+        navigator.share({
+          title: '猫咪大学问',
+          text: text + ' #猫咪大学问'
+        });
+      } else {
+        navigator.clipboard.writeText(text + ' #猫咪大学问');
+        showToast('已复制到剪贴板');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // 初始化
+    renderFacts();
+    showRandomFact();
+  </script>
+</body>
+</html>
